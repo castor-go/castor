@@ -4,7 +4,9 @@ import (
 	"basic/contacts"
 	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
+	"os"
 
 	"github.com/castor-go/castor"
 	"github.com/castor-go/castor/middleware"
@@ -25,6 +27,11 @@ func greetHandler(res http.ResponseWriter, req *http.Request) {
 }
 
 func main() {
+	castor.DefaultLogger = castor.RequestLogger(&castor.DefaultLogFormatter{
+		Logger:            slog.New(slog.NewJSONHandler(os.Stdout, nil)),
+		RequestLogEnabled: false,
+	})
+
 	server := castor.Server().
 		Middlewares(
 			middleware.StripSlashes,

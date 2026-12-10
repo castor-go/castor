@@ -1,0 +1,21 @@
+package layout
+
+templ Layout() {
+	<html>
+		<head>
+			<meta charset="utf-8" />
+        	<meta name="viewport" content="width=device-width, initial-scale=1" />
+         	<title>PingCRM</title>
+         	<style>
+                html { background-color: oklch(1 0 0); }
+                html.dark { background-color: oklch(0.145 0 0); }
+            </style>
+            <link rel="stylesheet" href="/assets/css/app.css" />
+            <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+            <script type="module" src="/assets/js/datastar.min.js"></script>
+		</head>
+		<body class="font-sans antialiased">
+			{ children... }
+		</body>
+	</html>
+}
